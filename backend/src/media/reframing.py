@@ -1522,6 +1522,8 @@ def describe_vertical_layout(
         if context else build_layout_plan(track, scene_cuts, duration)
     )
     logger.info("Vertical scene layout: %s", plan)
+    # Full frame for every clip: any crop (zoom, interview single/pair, reaction inset) can cut the source subtitles at the frame edges.
+    return _described("fit", build_full_frame_filter(), "complex", 0.80)
     try:
         fit_windows = plan_fit_windows(plan, context, width, height) if context else []
     except Exception as exc:
